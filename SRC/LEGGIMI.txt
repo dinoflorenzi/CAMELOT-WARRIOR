@@ -1,0 +1,30 @@
+camelot_v11 - tre sorgenti da assemblare con lwasm --decb --6809
+  camelot_v11.asm    gioco principale, ORG $3200, banco 7 (predefinito)
+  camelot_banco6.asm banco 6: musica (3 voci), jingle, testi dei messaggi
+  camelot_banco5.asm banco 5: set di caratteri delle stanze
+Banco = valore scritto in $A7E5 (finestra $6000-$9FFF). Il principale seleziona 6 o 5 solo
+mentre legge i dati e poi ripristina il 7. I file .inc devono stare nella stessa cartella.
+Per rigenerare i .inc: python3 estrai.py "<Camelot Warriors prg>"
+
+Opzioni (in cima a camelot_v11.asm):
+  SND_DAC  0 = PSG SN76489 $A7FF, musica ed effetti (predefinito)
+           1 = solo effetti brevi sul DAC a 6 bit ($A7CD), nessuna musica: SALTO, SPADA, COLPO (collisione),
+               OGG, MORTE, GODON/GODOFF, START e ATTERRA (atterraggio dopo salto o caduta).
+               Titolo animato senza musica. Gli effetti fermano il gioco per 15-250 ms; si tarano in tab_dfx.
+  SND_IRQ  1 = musica/effetti PSG da un handler IRQ a 50 Hz (vettore a $2061, RTI); 0 = polling (predefinito)
+           ipotesi da verificare: flag 50 Hz = bit 7 di $A7C3, ack = lettura di $A7C1; gli altri IRQ sono scartati con RTI
+           (non combinare con SND_DAC=1)
+Richiede lwasm con IFNE/IFEQ/ELSE/ENDC e MACRO/ENDM.
+
+Novita' v11g: fiamma animata nelle stanze 21, 22, 27, 29 (routine originale $6697: due caratteri $E0/$E1 cambiano
+fotogramma ogni 4 tick; dati in dati_fiamma.inc); la lettura delle porte joystick incrementa JOY_IRQ (con SND_IRQ=1
+l'handler scarta l'IRQ che ne deriva).
+
+--- v11h ---
+Sorgente principale: camelot_v11h.asm (invariato il resto: camelot_banco5.asm, camelot_banco6.asm).
+Novita': melodia del telefono (stanza 28, solo PSG). Originale: routine $670E -> $A72C avvia una melodia SID a 3 voci
+(ciclo di 2448 quadri = ~49 s) e silenzia gli effetti finche' suona. Qui: stanza 28 + telefono nell'inventario -> parte in ciclo;
+si ferma cambiando stanza o morendo (snd_stop); mentre suona gli effetti PSG tacciono. Con SND_DAC=1 non c'e' musica.
+Dati: telefono.inc (generato da gen_tel.py dalle scritture SID dell'originale) in banco 6 a $8000..$812A.
+Il banco 6 ora occupa $6000..$812A. Nuove variabili DP: mus_tab ($2FFC), tel_on ($2FFE).
+Non decodificati/lasciati fuori: contatori $65A5 (stanza 29), effetti originali $83EB/$8451 (nessun innesco trovato), priorita' sprite dietro scenario (rinunciato).

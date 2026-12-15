@@ -1,0 +1,22 @@
+mus_v2:
+        FCB $BB,$29,$31,$2B,$BB,$29,$31,$2B,$CB,$31,$39,$33
+        FCB $29,$21,$29,$31,$2B,$6B,$01,$89,$8B,$7B,$07,$FB
+        FCB $BB,$01,$E1,$E3,$BB,$01,$E1,$E3,$03,$BB,$B3,$AD
+        FCB $03,$1B,$13,$0B,$13,$23,$33,$06,$CB,$01,$A1,$A3
+        FCB $CB,$01,$A1,$A3,$7B,$6B,$5B,$73,$5B,$07,$FF,$FF
+        FCB $FF,$FF,$FF,$FB,$6B,$63,$6B,$7B,$73,$7B,$73,$6B
+        FCB $73,$8B,$7B,$8B,$7B,$73,$7B,$93,$8B,$93,$73,$6B
+        FCB $63,$06
+        FCB $E8
+        FDB mus_v2+0
+        FCB 86
+        FCB $E8
+        FDB mus_v2+0
+        FCB 86
+        FCB $E8
+        FDB mus_v2+0
+        FCB 86
+        FCB $E8
+        FDB mus_v2+0
+        FCB 86
+        FCB $F0
